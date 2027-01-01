@@ -26,7 +26,7 @@ class LocalLlmEngine {
         val active = conversation ?: error("ابتدا یک مدل محلی را انتخاب و بارگذاری کن.")
         withContext(Dispatchers.IO) {
             active.sendMessageAsync(prompt).collect { message ->
-                onText(message.text)
+                onText(message.toString())
             }
         }
     }
