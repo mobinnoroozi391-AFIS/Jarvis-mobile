@@ -15,48 +15,48 @@ data class LocalModel(
 object ModelCatalog {
     val all = listOf(
         LocalModel(
-            id = "gemma-270m",
-            name = "Gemma 3 270M",
-            description = "سبک‌ترین گزینه برای چت ساده و کارهای کوتاه",
-            tier = "اقتصادی • گوشی ضعیف",
-            fileName = "gemma3-270m-it-q8.litertlm",
-            downloadUrl = "https://huggingface.co/litert-community/gemma-3-270m-it/resolve/main/gemma3-270m-it-q8.litertlm",
-            sizeLabel = "حدود 304 MB",
-            minRamGb = 3,
-            licenseNote = "نیازمند پذیرش شرایط مجوز Gemma در Hugging Face"
-        ),
-        LocalModel(
-            id = "gemma-1b",
-            name = "Gemma 3 1B",
-            description = "تعادل بهتر بین کیفیت پاسخ و مصرف حافظه",
-            tier = "متعادل • میان‌رده",
-            fileName = "gemma3-1b-it-int4.litertlm",
-            downloadUrl = "https://huggingface.co/litert-community/Gemma3-1B-IT/resolve/main/gemma3-1b-it-int4.litertlm",
-            sizeLabel = "حدود 584 MB",
+            id = "qwen3-06b",
+            name = "Qwen3 0.6B INT4",
+            description = "مدل استدلالی جمع‌وجور؛ بهترین نقطه شروع برای گوشی‌های معمولی",
+            tier = "سبک • گوشی اقتصادی",
+            fileName = "qwen3_0.6b_nothink_q4_block32_ekv1280.litertlm",
+            downloadUrl = "https://huggingface.co/litert-community/Qwen3-0.6B-int4/resolve/main/qwen3_0.6b_nothink_q4_block32_ekv1280.litertlm",
+            sizeLabel = "حدود 347 MB",
             minRamGb = 4,
-            licenseNote = "نیازمند پذیرش شرایط مجوز Gemma در Hugging Face"
+            licenseNote = "Apache 2.0 • دانلود عمومی"
         ),
         LocalModel(
-            id = "gemma-4-e2b",
+            id = "qwen3-17b",
+            name = "Qwen3 1.7B INT4",
+            description = "کیفیت بالاتر در استدلال، کدنویسی و پاسخ‌های عمومی",
+            tier = "متعادل • میان‌رده قوی",
+            fileName = "Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+            downloadUrl = "https://huggingface.co/litert-community/Qwen3-1.7B/resolve/main/Qwen3-1.7B_dynamic_wi4b32_afp32.litertlm",
+            sizeLabel = "حدود 977 MB",
+            minRamGb = 8,
+            licenseNote = "Apache 2.0 • دانلود عمومی"
+        ),
+        LocalModel(
+            id = "gemma4-e2b",
             name = "Gemma 4 E2B",
-            description = "مدل قوی‌تر با توانایی‌های چندوجهی؛ نیازمند فضای زیاد",
-            tier = "پیشرفته • پرچمدار موبایل",
+            description = "مدل پیشرفته چندوجهی از خانواده Gemma؛ مناسب گوشی‌های پرچمدار",
+            tier = "پیشرفته • پرچمدار",
             fileName = "gemma-4-E2B-it.litertlm",
             downloadUrl = "https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm/resolve/main/gemma-4-E2B-it.litertlm",
             sizeLabel = "حدود 2.48 GB",
-            minRamGb = 8,
-            licenseNote = "مجوز Apache 2.0"
+            minRamGb = 12,
+            licenseNote = "Apache 2.0 • دانلود عمومی"
         ),
         LocalModel(
-            id = "phi-4-mini",
+            id = "phi4-mini",
             name = "Phi-4 Mini",
-            description = "مدل استدلالی قدرتمند؛ دانلود و اجرای سنگین",
-            tier = "سنگین • دستگاه قدرتمند",
+            description = "مدل قوی برای استدلال و مسائل پیچیده؛ به حافظه و فضای زیادی نیاز دارد",
+            tier = "سنگین • دستگاه بسیار قدرتمند",
             fileName = "Phi-4-mini-instruct_multi-prefill-seq_q8_ekv4096.litertlm",
             downloadUrl = "https://huggingface.co/litert-community/Phi-4-mini-instruct/resolve/main/Phi-4-mini-instruct_multi-prefill-seq_q8_ekv4096.litertlm",
             sizeLabel = "حدود 3.91 GB",
             minRamGb = 12,
-            licenseNote = "مجوز MIT"
+            licenseNote = "MIT • دانلود عمومی"
         )
     )
 }
