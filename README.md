@@ -1,31 +1,34 @@
 # JARVIS Mobile
 
-A clean Android-first foundation for the JARVIS personal assistant.
+A Persian-first Android personal-assistant UI prototype built with Kotlin and Jetpack Compose.
 
-## Project principles
+## What is included
 
-- Android application built with Kotlin and Jetpack Compose.
-- Persian (RTL) and English interface support.
-- Local-first inference: the app must not silently send prompts or personal data to cloud APIs.
-- Cloud providers remain disabled until explicitly configured and enabled by the user.
-- A shared model-session layer is responsible for model readiness and chat inference; UI status must reflect the actual session state.
-- Clear separation between UI, domain logic, model runtime, storage, and device capabilities.
-- Graceful error handling: model/runtime failures must not crash the application.
+- Native Android app (not just a website wrapper).
+- Persian-first, right-to-left interface with Home, Chat, Capabilities, and Profile screens.
+- Dark futuristic visual system with cyan/blue accents.
+- Feature previews for AI models, voice, device control, memory, multi-device sync, tasks, files, and API providers.
+- Clear status labels: integrations shown as inactive are UI previews only and do not perform those actions.
+- No prompts are sent to a cloud provider in this prototype.
 
-## Current status
+## Download the Android APK
 
-This repository is the clean JARVIS Mobile project. The initial commit establishes the Android project structure. Model runtime integration, encrypted memory, voice, device actions, and cross-device synchronization will be added in separately testable stages.
+Open the repository's Actions tab, choose the latest successful Android build or Build JARVIS Mobile APK run, then download the JARVIS-Mobile-debug artifact. Extract the ZIP and install app-debug.apk on Android. You may need to allow installation from your browser or file manager.
 
-## Build
+## Build locally
 
-Open the project in Android Studio and allow Gradle sync. Build the debug APK with:
+Requirements: JDK 17, Android SDK 35, and Gradle 8.11+ (the CI uses the repository's Android Gradle configuration).
 
 ```bash
-./gradlew assembleDebug
+gradle --no-daemon :app:assembleDebug
 ```
 
-On Windows:
+APK output:
 
-```powershell
-.gradlew.bat assembleDebug
+```text
+app/build/outputs/apk/debug/app-debug.apk
 ```
+
+## Current limitations
+
+This is the first installable UI preview. Chat inference, voice recognition/synthesis, AI provider configuration, encrypted memory sync, device pairing, and device-control actions are not connected yet. Android permissions and security prompts must be respected when those capabilities are implemented.
