@@ -15,7 +15,7 @@ pluginManagement {
             }
         }
         dependencies {
-            classpath("com.android.tools:r8:9.3.1")
+            classpath("com.android.tools:r8:9.3.16")
         }
     }
 }
