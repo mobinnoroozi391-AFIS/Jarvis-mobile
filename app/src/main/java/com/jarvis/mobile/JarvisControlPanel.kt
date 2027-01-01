@@ -19,7 +19,7 @@ import kotlinx.coroutines.launch
 fun JarvisControlPanel(engine:LocalLlmEngine,modelLoaded:Boolean){
  val context=LocalContext.current;val scope= rememberCoroutineScope()
  var command by remember{mutableStateOf("")};var result by remember{mutableStateOf("مدل محلی را بارگذاری و دسترسی کنترل را فعال کن.")}
- var enabled by remember{mutableStateOf(JarvisAccessibilityService.isEnabled(context))};var busy by remember{mutableStateOf(false)}
+ var enabled by remember{mutableStateOf(JarvisAccessibilityService.isEnabled(context))};var busy by remember{mutableStateOf(false)};var screenSnapshot by remember{mutableStateOf("برای مشاهده ساختار صفحه، دکمه بررسی صفحه را بزن.")};var notificationSummary by remember{mutableStateOf(JarvisNotificationListener.latestSummary)}
  suspend fun process(input:String){
   if(!modelLoaded){result="ابتدا یک مدل محلی را از بخش مدل‌ها اجرا کن.";return}
   if(!JarvisAccessibilityService.isEnabled(context)){result="ابتدا دسترسی Accessibility را فعال کن.";return}
@@ -42,6 +42,23 @@ fun JarvisControlPanel(engine:LocalLlmEngine,modelLoaded:Boolean){
     Text(if(enabled)"● دسترسی کنترل فعال است" else "○ دسترسی کنترل فعال نیست",color=if(enabled)Color(0xFF58E6F5)else Color(0xFFFFC46B))
     Button(onClick={context.startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))},modifier=Modifier.fillMaxWidth()){Text(if(enabled)"مدیریت دسترسی" else "فعال‌سازی دسترسی کنترل گوشی")}
     Text("در تنظیمات اندروید، JARVIS - کنترل گوشی را روشن کن.",color=Color(0xFF93A2BC),fontSize=11.sp)
+    OutlinedButton(onClick={context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))},modifier=Modifier.fillMaxWidth()){Text("فعال‌سازی دسترسی اعلان‌ها")}
+   }
+  }
+  Row(horizontalArrangement=Arrangement.spacedBy(8.dp)) {
+   OutlinedButton(onClick={screenSnapshot=JarvisAccessibilityService.instance?.inspectActiveWindow() ?: "سرویس Accessibility فعال نیست."},modifier=Modifier.weight(1f)){Text("بررسی صفحه فعلی")}
+   OutlinedButton(onClick={notificationSummary=JarvisNotificationListener.latestSummary},modifier=Modifier.weight(1f)){Text("خواندن اعلان‌ها")}
+  }
+  Card(colors=CardDefaults.cardColors(containerColor=Color(0xFF111A2D)),shape=RoundedCornerShape(14.dp)) {
+   Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+    Text("ساختار رابط کاربری",color=Color(0xFF58E6F5),fontSize=12.sp)
+    Text(screenSnapshot,color=Color.White,fontSize=10.sp)
+   }
+  }
+  Card(colors=CardDefaults.cardColors(containerColor=Color(0xFF111A2D)),shape=RoundedCornerShape(14.dp)) {
+   Column(Modifier.fillMaxWidth().padding(12.dp),verticalArrangement=Arrangement.spacedBy(6.dp)) {
+    Text("اعلان‌های اخیر",color=Color(0xFF58E6F5),fontSize=12.sp)
+    Text(notificationSummary,color=Color.White,fontSize=10.sp)
    }
   }
   OutlinedTextField(value=command,onValueChange={command=it},modifier=Modifier.fillMaxWidth(),label={Text("فرمان طبیعی فارسی")},placeholder={Text("مثلاً تلگرام را باز کن و در جستجو بنویس…")})
