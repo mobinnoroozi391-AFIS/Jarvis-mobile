@@ -4,14 +4,15 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
-    // Use a newer D8/R8 than the one bundled with AGP 8.9.2.
-    // LiteRT-LM 0.21.0 contains Java 25 class files (major version 69).
-    // R8 9.3.1 understands that class-file version while keeping the
-    // existing Android Gradle Plugin and Kotlin toolchain unchanged.
+    // LiteRT-LM 0.21.0 includes Java 25 class files (major 69).
+    // Override the older D8 bundled with AGP 8.9.2 with a matching R8.
     buildscript {
         repositories {
             google()
             mavenCentral()
+            maven {
+                url = uri("https://storage.googleapis.com/r8-releases/raw")
+            }
         }
         dependencies {
             classpath("com.android.tools:r8:9.3.1")
