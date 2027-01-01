@@ -16,9 +16,40 @@ import android.view.accessibility.AccessibilityNodeInfo
 
 class JarvisAccessibilityService:AccessibilityService() {
  override fun onServiceConnected(){ instance=this }
- override fun onAccessibilityEvent(event:AccessibilityEvent?)=Unit
+ override fun onAccessibilityEvent(event:AccessibilityEvent?) {
+  if(event == null) return
+  lastEvent = "${event.eventType}: ${event.packageName ?: "unknown"}"
+  if(event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED ||
+     event.eventType == AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED) {
+   lastSnapshot = inspectActiveWindow()
+  }
+ }
  override fun onInterrupt()=Unit
  override fun onDestroy(){ if(instance===this) instance=null; super.onDestroy() }
+
+ fun inspectActiveWindow():String {
+  val root = rootInActiveWindow ?: return "پنجره فعالی برای بررسی در دسترس نیست."
+  val lines = ArrayList<String>()
+  fun walk(node:AccessibilityNodeInfo, depth:Int) {
+   if(lines.size >= 160 || depth > 18) return
+   val text = node.text?.toString()?.trim().orEmpty()
+   val desc = node.contentDescription?.toString()?.trim().orEmpty()
+   val id = node.viewIdResourceName?.substringAfterLast('/') ?: ""
+   val label = listOf(text, desc, id).filter { it.isNotBlank() }.distinct().joinToString(" | ")
+   if(label.isNotBlank() || node.isClickable || node.isEditable || node.isScrollable) {
+    lines.add("${"  ".repeat(depth)}${node.className?.toString()?.substringAfterLast('.') ?: "View"}: ${label.ifBlank { "(بدون متن)" }}${if(node.isClickable) " [قابل‌کلیک]" else ""}${if(node.isEditable) " [ورودی]" else ""}${if(node.isScrollable) " [قابل‌اسکرول]" else ""}")
+   }
+   for(i in 0 until node.childCount) {
+    val child = node.getChild(i) ?: continue
+    walk(child, depth + 1)
+    child.recycle()
+    if(lines.size >= 160) break
+   }
+  }
+  walk(root,0)
+  root.recycle()
+  return if(lines.isEmpty()) "ساختار قابل‌خواندنی در پنجره فعلی پیدا نشد." else lines.joinToString("\n")
+ }
 
  fun executeAction(a:JarvisAction):String=try {
   when(a.name){
@@ -86,7 +117,8 @@ class JarvisAccessibilityService:AccessibilityService() {
  }
  companion object{
   @Volatile var instance:JarvisAccessibilityService?=null;private set
+  @Volatile var lastSnapshot:String="";private set
+  @Volatile var lastEvent:String="";private set
   fun isEnabled(c:Context):Boolean{val e=Settings.Secure.getString(c.contentResolver,Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)?:return false;return e.contains(c.packageName+"/"+JarvisAccessibilityService::class.java.name)}
-  fun execute(command:String):String?=instance?.let{"برای کنترل هوشمند، مدل محلی را بارگذاری کن."}
  }
 }
