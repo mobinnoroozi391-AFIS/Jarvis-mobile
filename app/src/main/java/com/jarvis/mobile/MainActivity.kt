@@ -58,6 +58,7 @@ private fun JarvisLocalApp() {
     var downloadProgress by remember { mutableStateOf(0f) }
     var downloadLabel by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
+    var updateStatus by remember { mutableStateOf("در حال بررسی نسخه جدید…") }
     var draft by remember { mutableStateOf("") }
     var messages by remember { mutableStateOf(listOf<ChatLine>()) }
     val selectedModel = ModelCatalog.all.first { it.id == selectedId }
@@ -68,6 +69,10 @@ private fun JarvisLocalApp() {
     }.getOrDefault(4) }
 
     DisposableEffect(Unit) { onDispose { engine.close() } }
+
+    LaunchedEffect(Unit) {
+        updateStatus = JarvisUpdater.checkAndPrepare(context)
+    }
 
     MaterialTheme(colorScheme = darkColorScheme(
         primary = Cyan, background = Night, surface = Panel,
@@ -83,7 +88,10 @@ private fun JarvisLocalApp() {
                     Text("JARVIS", color = White, fontSize = 25.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 3.sp)
                     Text("LOCAL AI • ON-DEVICE", color = Cyan, fontSize = 9.sp, letterSpacing = 2.sp)
                 }
-                Text(if (loadedId != null) "● محلی فعال" else "○ آفلاین", color = if (loadedId != null) Cyan else Muted, fontSize = 11.sp)
+                Column(horizontalAlignment = Alignment.End) {
+                    Text(if (loadedId != null) "● محلی فعال" else "○ آفلاین", color = if (loadedId != null) Cyan else Muted, fontSize = 11.sp)
+                    TextButton(onClick = { scope.launch { updateStatus = "در حال بررسی…"; updateStatus = JarvisUpdater.checkAndPrepare(context) } }) { Text("بررسی به‌روزرسانی", color = Cyan, fontSize = 10.sp) }
+                }
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf("چت", "کنترل", "مدل‌ها").forEach { tab ->
@@ -95,6 +103,7 @@ private fun JarvisLocalApp() {
                     )
                 }
             }
+            Text(updateStatus, color = Muted, fontSize = 10.sp, modifier = Modifier.padding(horizontal = 18.dp, vertical = 2.dp))
             error?.let {
                 Text(it, color = Color(0xFFFFB4AB), fontSize = 12.sp, modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp))
             }
