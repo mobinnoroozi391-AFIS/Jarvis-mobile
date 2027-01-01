@@ -1,0 +1,11 @@
+{
+  "name": "JARVIS Mobile",
+  "short_name": "JARVIS",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#050916",
+  "theme_color": "#050916",
+  "description": "رابط دستیار شخصی JARVIS"
+}
