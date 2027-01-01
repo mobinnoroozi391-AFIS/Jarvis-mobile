@@ -184,7 +184,7 @@ private fun JarvisLocalApp() {
                     }
                 }
             } else if (selectedTab == "کنترل") {
-                JarvisControlPanel()
+                JarvisControlPanel(engine = engine, modelLoaded = loadedId != null)
             } else {
                 Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
                     Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
