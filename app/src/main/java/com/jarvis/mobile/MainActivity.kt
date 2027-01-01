@@ -86,7 +86,7 @@ private fun JarvisLocalApp() {
                 Text(if (loadedId != null) "● محلی فعال" else "○ آفلاین", color = if (loadedId != null) Cyan else Muted, fontSize = 11.sp)
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("چت", "مدل‌ها").forEach { tab ->
+                listOf("چت", "کنترل", "مدل‌ها").forEach { tab ->
                     FilterChip(
                         selected = selectedTab == tab,
                         onClick = { selectedTab = tab },
@@ -183,6 +183,8 @@ private fun JarvisLocalApp() {
                         }
                     }
                 }
+            } else if (selectedTab == "کنترل") {
+                JarvisControlPanel()
             } else {
                 Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 16.dp)) {
                     Card(colors = CardDefaults.cardColors(containerColor = Panel), shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth().padding(top = 12.dp)) {
